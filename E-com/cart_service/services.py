@@ -1,12 +1,11 @@
 import asyncio
 import httpx
 
-PRODUCT_SERVICE = "http://localhost:8002"
-INVENTORY_SERVICE = "http://localhost:8005"
+PRODUCT_SERVICE = "http://localhost:8002/api/v1"
+INVENTORY_SERVICE = "http://localhost:8005/api/v1"
 
 
-async def get_product_and_inventory(product_id: int):
-
+async def get_product_and_inventory(product_id: str):
     async with httpx.AsyncClient(timeout=5.0) as client:
 
         product_task = client.get(
@@ -22,15 +21,21 @@ async def get_product_and_inventory(product_id: int):
             inventory_task
         )
 
-    return product_response, inventory_response
+        product_response.raise_for_status()
+        inventory_response.raise_for_status()
+
+        return (
+            product_response.json(),
+            inventory_response.json()
+        )
 
 
-async def get_inventory(product_id: int):
-
+async def get_inventory(product_id: str):
     async with httpx.AsyncClient(timeout=5.0) as client:
-
         response = await client.get(
             f"{INVENTORY_SERVICE}/inventory/{product_id}"
         )
 
-    return response
+        response.raise_for_status()
+
+        return response.json()

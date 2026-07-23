@@ -10,9 +10,9 @@ class CartModel(Base):
     __tablename__ = "cart"
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-
-    user_id = Column(Integer, nullable=False)
-    product_id = Column(Integer, nullable=False)
+    user_id = Column(UUID, nullable=False)
+    product_id = Column(UUID, nullable=False)
+    warehouse_id =Column(UUID,nullable=False)
     quantity = Column(Integer, nullable=False)
     price = Column(DECIMAL(8, 2), nullable=False)
 

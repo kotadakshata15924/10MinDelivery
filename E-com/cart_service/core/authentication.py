@@ -20,6 +20,9 @@ def decode_access_token(token: str):
             SECRET_KEY,
             algorithms=[ALGORITHM]
         )
+
+        print("JWT Payload:", payload)
+
         return payload
 
     except JWTError:
@@ -32,15 +35,33 @@ def decode_access_token(token: str):
 def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme)
 ):
-    return decode_access_token(credentials.credentials)
+    payload = decode_access_token(credentials.credentials)
+
+    user_id = (
+        payload.get("sub")
+        or payload.get("user_id")
+        or payload.get("id")
+    )
+
+    if user_id is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="User ID missing in token"
+        )
+
+    return {
+        "user_id": user_id,
+        "email": payload.get("email"),
+        "role": payload.get("role"),
+    }
 
 
 def get_admin_user(allowed_roles=("Admin", "admin")):
 
-    def verify_admin(user=Depends(get_current_user)):
-
-        if user.get("role") not in allowed_roles:
-
+    def verify_admin(
+        user=Depends(get_current_user)
+    ):
+        if user["role"] not in allowed_roles:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="You do not have permission."
