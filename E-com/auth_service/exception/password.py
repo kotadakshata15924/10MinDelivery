@@ -1,2 +1,0 @@
-class PasswordValidationException(Exception):
-    pass
