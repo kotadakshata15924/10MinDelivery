@@ -176,6 +176,7 @@ async def get_products_by_warehouse(
         .filter(Inventory.warehouse_id == warehouse_id)
         .all()
     )
+    print(inventory)
 
     if not inventory:
         raise HTTPException(

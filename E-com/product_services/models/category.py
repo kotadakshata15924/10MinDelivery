@@ -18,7 +18,7 @@ class Category(Base):
     )
 
     name = Column(String(100), unique=True, nullable=False)
-    image_url = Column(String(500), nullable=True)
+    image_url = Column(Text, nullable=True)
     description = Column(Text, nullable=True)
     is_active = Column(Boolean, default=True)
 

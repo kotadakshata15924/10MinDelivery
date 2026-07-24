@@ -44,7 +44,7 @@ def home(payload: schemas.ResolveRequest, db: Session = Depends(get_db)):
 
     return schemas.HomeResponse(
         serviceable=True,
-        warehouse_id=warehouse.id,
+        warehouse_id=str(warehouse.id),
         warehouse_name=warehouse.name,
         products=products,
     )

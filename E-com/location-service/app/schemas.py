@@ -30,7 +30,7 @@ class ResolveRequest(BaseModel):
 
 class ResolveResponse(BaseModel):
     serviceable: bool
-    warehouse_id: Optional[str] = None
+    warehouse_id: Optional[UUID] = None
     warehouse_name: Optional[str] = None
 
 
